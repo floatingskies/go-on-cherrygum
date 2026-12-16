@@ -1,0 +1,12 @@
+# Build output of `cherrygum build`
+/dist/
+
+# macOS
+.DS_Store
+
+# Python
+__pycache__/
+.venv/
+
+# pip cache used by CI
+.pip-cache/

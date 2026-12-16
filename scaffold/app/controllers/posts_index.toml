@@ -1,0 +1,3 @@
+# Lists every entry of the `posts` collection.
+template = "pages/posts.html"
+collection = "posts"

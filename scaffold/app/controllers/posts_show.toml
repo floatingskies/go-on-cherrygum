@@ -1,0 +1,4 @@
+# Renders one entry of the `posts` collection: /posts/:slug
+# The file name of the Markdown entry becomes :slug.
+template = "pages/posts_show.html"
+collection = "posts"

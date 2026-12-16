@@ -1,0 +1,71 @@
+name: Deploy site to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+env:
+  # Where the Cherrygum CLI comes from.
+  # Empty -> download the latest tarball from floatingskies/go-on-cherrygum
+  # Set   -> clone this repository instead (branch or tag allowed)
+  CHERRYGUM_GIT: ""
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.22"
+
+      - name: Install Cherrygum
+        run: |
+          if [ -n "$CHERRYGUM_GIT" ]; then
+            git clone --depth 1 "$CHERRYGUM_GIT" "$RUNNER_TEMP/cherrygum"
+          else
+            curl -fsSL https://github.com/floatingskies/go-on-cherrygum/archive/refs/heads/main.tar.gz |
+              tar -xz -C "$RUNNER_TEMP"
+            mv "$RUNNER_TEMP/go-on-cherrygum-main" "$RUNNER_TEMP/cherrygum"
+          fi
+          (cd "$RUNNER_TEMP/cherrygum" && go build -o "$RUNNER_TEMP/cherrygum/cherrygum" .)
+          "$RUNNER_TEMP/cherrygum/cherrygum" --version
+
+      - name: Build site
+        run: |
+          REPO="${{ github.event.repository.name }}"
+          OWNER="${{ github.repository_owner }}"
+          if [ "$REPO" = "${OWNER}.github.io" ]; then
+            BASE="/"
+          else
+            BASE="/$REPO"
+          fi
+          echo "base_url=$BASE"
+          "$RUNNER_TEMP/cherrygum/cherrygum" build --base-url "$BASE"
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

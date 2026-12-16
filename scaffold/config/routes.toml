@@ -1,0 +1,38 @@
+# Route table for this site.
+#
+# base_url is the path where the site is published:
+#   "/"          local preview, user pages (user.github.io, user.gitlab.io)
+#   "/my-repo"   project pages (user.github.io/my-repo, user.gitlab.io/my-repo)
+#
+# `cherrygum build --base-url /my-repo` overrides it without editing this file.
+base_url = "/"
+title = "__SITE_TITLE__"
+description = "A static site built with convention over configuration."
+lang = "en"
+
+# Every route points to a controller in app/controllers/.
+# A path with :params (for example /posts/:slug) is rendered once per entry of
+# the collection declared by its controller.
+# `nav = true` adds the route to the navigation bar. `title` is used there.
+
+[[routes]]
+path = "/"
+controller = "home"
+title = "Home"
+nav = true
+
+[[routes]]
+path = "/about"
+controller = "about"
+title = "About"
+nav = true
+
+[[routes]]
+path = "/posts"
+controller = "posts_index"
+title = "Posts"
+nav = true
+
+[[routes]]
+path = "/posts/:slug"
+controller = "posts_show"

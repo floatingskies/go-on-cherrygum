@@ -1,0 +1,5 @@
+# Controller for the route `/`.
+# `template` is relative to `app/views/`.
+# `collection = "posts"` loads app/models/posts.toml into `items` and `collection`.
+template = "pages/home.html"
+collection = "posts"

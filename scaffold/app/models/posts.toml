@@ -1,0 +1,19 @@
+# Collection model `posts`.
+#
+# Entries live in content/posts/*.md as Markdown with YAML front matter:
+#
+#   ---
+#   title: "Hello"
+#   date: "2026-01-15"
+#   tags: [rust, web]
+#   ---
+#   Body...
+#
+# `route` builds the entry url: the file name fills :slug.
+# `sort_by` reads a front matter field; `order` is "asc" or "desc".
+
+source = "content/posts"
+route = "/posts/:slug"
+sort_by = "date"
+order = "desc"
+title = "Posts"

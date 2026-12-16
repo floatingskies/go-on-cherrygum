@@ -1,0 +1,44 @@
+# GitLab Pages pipeline.
+#
+# Pages requires the artifact to be a directory named `public/`, so the site is
+# built into dist/ and then moved to public/.
+
+image: golang:1.22-bookworm
+
+stages: [deploy]
+
+variables:
+  # Empty -> download the latest tarball from floatingskies/go-on-cherrygum
+  # Set   -> clone this repository instead
+  CHERRYGUM_GIT: ""
+
+pages:
+  stage: deploy
+  before_script:
+    - apt-get update && apt-get install -y --no-install-recommends curl ca-certificates git
+    - |
+      if [ -n "$CHERRYGUM_GIT" ]; then
+        git clone --depth 1 "$CHERRYGUM_GIT" /tmp/cherrygum
+      else
+        curl -fsSL https://github.com/floatingskies/go-on-cherrygum/archive/refs/heads/main.tar.gz |
+          tar -xz -C /tmp
+        mv /tmp/go-on-cherrygum-main /tmp/cherrygum
+      fi
+      (cd /tmp/cherrygum && go build -o /tmp/cherrygum/cherrygum .)
+      /tmp/cherrygum/cherrygum --version
+  script:
+    - |
+      if [ "$CI_PROJECT_NAME" = "${CI_PROJECT_ROOT_NAMESPACE}.gitlab.io" ] || [ "$CI_PROJECT_NAME" = "${CI_PROJECT_NAMESPACE}.gitlab.io" ]; then
+        BASE="/"
+      else
+        BASE="/$CI_PROJECT_NAME"
+      fi
+      echo "base_url=$BASE"
+      /tmp/cherrygum/cherrygum build --base-url "$BASE"
+      rm -rf public
+      mv dist public
+  artifacts:
+    paths:
+      - public
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH

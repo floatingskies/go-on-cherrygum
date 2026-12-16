@@ -1,0 +1,13 @@
+{% extends "layouts/application.html" %}
+
+{% block content %}
+  <section class="hero">
+    <p class="eyebrow">404</p>
+    <h1>Page not found</h1>
+    <p class="lead">The page you asked for does not exist, or it moved.</p>
+    <p class="actions">
+      <a class="button" href="{{ url('/') }}">Go home</a>
+      <a class="button ghost" href="{{ url('/posts') }}">Read the posts</a>
+    </p>
+  </section>
+{% endblock %}

@@ -1,0 +1,4 @@
+# Controller for the route `/about`.
+# `content` renders a Markdown file into `content_html` for the view.
+template = "pages/about.html"
+content = "content/pages/about.md"

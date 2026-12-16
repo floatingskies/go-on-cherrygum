@@ -1,0 +1,16 @@
+{% extends "layouts/application.html" %}
+
+{% block content %}
+  <h1>{{ page.title }}</h1>
+  <ul class="post-list">
+    {% for post in items %}
+    <li>
+      <a href="{{ url(post.url) }}">{{ post.title }}</a>
+      {% if post.date %}<time datetime="{{ post.date }}">{{ post.date }}</time>{% endif %}
+      {% if post.summary %}<p class="summary">{{ post.summary }}</p>{% endif %}
+    </li>
+    {% else %}
+    <li>No posts yet. Add Markdown files to <code>content/posts/</code>.</li>
+    {% endfor %}
+  </ul>
+{% endblock %}
