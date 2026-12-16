@@ -1,0 +1,3 @@
+# Lists every guide page.
+template = "pages/guide.html"
+collection = "guide"

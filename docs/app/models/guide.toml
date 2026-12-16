@@ -1,0 +1,6 @@
+# The guide is a collection of Markdown pages in content/guide/.
+source = "content/guide"
+route = "/guide/:slug"
+sort_by = "order"
+order = "asc"
+title = "Guide"

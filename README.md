@@ -1,5 +1,7 @@
 # Go on Cherrygum
 
+Documentation: https://floatingskies.github.io/go-on-cherrygum/ (built with Go on Cherrygum itself).
+
 A small framework and static site generator written in Go. You write
 Markdown and small HTML templates, and it turns them into a fast static site
 made of plain HTML, CSS and JavaScript.

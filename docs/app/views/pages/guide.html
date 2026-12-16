@@ -1,0 +1,20 @@
+{% extends "layouts/application.html" %}
+
+{% block content %}
+  <section class="hero">
+    <p class="eyebrow">Guide</p>
+    <h1>{{ page.title }}</h1>
+    <p class="lead">Everything you need to build and publish a site with Go on Cherrygum.</p>
+  </section>
+
+  <ul class="post-list">
+    {% for entry in items %}
+    <li>
+      <a href="{{ url(entry.url) }}">{{ entry.title }}</a>
+      {% if entry.summary %}<p class="summary">{{ entry.summary }}</p>{% endif %}
+    </li>
+    {% else %}
+    <li>No pages yet.</li>
+    {% endfor %}
+  </ul>
+{% endblock %}

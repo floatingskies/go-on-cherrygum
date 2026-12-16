@@ -1,0 +1,12 @@
+{% extends "layouts/application.html" %}
+
+{% block content %}
+  <article class="post">
+    <p class="back"><a href="{{ url('/guide') }}">← All guide pages</a></p>
+    <h1>{{ item.title }}</h1>
+    {% if item.summary %}<p class="lead">{{ item.summary }}</p>{% endif %}
+    <div class="prose">
+      {{ content_html | safe }}
+    </div>
+  </article>
+{% endblock %}

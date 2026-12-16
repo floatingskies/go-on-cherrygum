@@ -1,0 +1,23 @@
+# Documentation site for Go on Cherrygum.
+# Built with Go on Cherrygum itself and published by .github/workflows/pages.yml.
+base_url = "/"
+title = "Go on Cherrygum Docs"
+description = "Documentation for Go on Cherrygum, a small static site generator built on convention over configuration."
+lang = "en"
+url = "https://floatingskies.github.io/go-on-cherrygum"
+
+[[routes]]
+path = "/"
+controller = "home"
+title = "Home"
+nav = true
+
+[[routes]]
+path = "/guide"
+controller = "guide_index"
+title = "Guide"
+nav = true
+
+[[routes]]
+path = "/guide/:slug"
+controller = "guide_show"

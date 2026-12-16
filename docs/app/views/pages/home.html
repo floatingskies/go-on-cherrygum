@@ -1,0 +1,27 @@
+{% extends "layouts/application.html" %}
+
+{% block content %}
+  <section class="hero">
+    <p class="eyebrow">Documentation</p>
+    <h1>{{ site.title }}</h1>
+    <p class="lead">{{ site.description }}</p>
+    <p class="actions">
+      <a class="button" href="{{ url('/guide/getting-started') }}">Start here</a>
+      <a class="button ghost" href="https://github.com/floatingskies/go-on-cherrygum">Source on GitHub</a>
+    </p>
+  </section>
+
+  <section>
+    <h2>Guide</h2>
+    <ul class="post-list">
+      {% for entry in items %}
+      <li>
+        <a href="{{ url(entry.url) }}">{{ entry.title }}</a>
+        {% if entry.summary %}<p class="summary">{{ entry.summary }}</p>{% endif %}
+      </li>
+      {% else %}
+      <li>No pages yet.</li>
+      {% endfor %}
+    </ul>
+  </section>
+{% endblock %}

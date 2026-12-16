@@ -1,0 +1,3 @@
+# Home page with the list of guide pages.
+template = "pages/home.html"
+collection = "guide"

@@ -1,0 +1,10 @@
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="{{ url('/') }}">{{ site.title }}</a>
+    <nav class="site-nav" aria-label="Main">
+      {% for entry in nav %}
+      <a href="{{ url(entry.path) }}"{% if entry.active %} class="active" aria-current="page"{% endif %}>{{ entry.title }}</a>
+      {% endfor %}
+    </nav>
+  </div>
+</header>

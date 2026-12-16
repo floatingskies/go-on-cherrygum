@@ -1,0 +1,3 @@
+# Renders one guide page: /guide/:slug
+template = "pages/guide_show.html"
+collection = "guide"
